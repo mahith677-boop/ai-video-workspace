@@ -104,6 +104,15 @@ and podcast/interview content (full episodes plus short clips cut from them).
 - Export MP4, H.264, AAC audio, 30 fps (match source if 24/60).
 - Ask, don't guess, when the platform, length or target audience is unclear.
 
+## New session checklist
+
+- Tools (FFmpeg, yt-dlp, Whisper, Hyperframes) are installed by the environment's setup script.
+  Check with `which yt-dlp whisper hyperframes`.
+- If `tools/remotion/node_modules` is missing, run `cd tools/remotion && npm install` before rendering.
+- Footage in `raw-videos/` and renders in `exports/` are NOT in git, so they don't survive a new session.
+  Keep originals and final exports elsewhere (e.g. your own drive) as well.
+- Commit and push workspace changes (brand kit, skills, projects, CLAUDE.md) to `origin main`.
+
 ## Ground rules for Claude
 
 - Never touch originals in `raw-videos/`; never overwrite anything in `exports/`.
