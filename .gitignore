@@ -21,3 +21,9 @@ exports/*
 
 .DS_Store
 tools/hyperframes/.hyperframes/
+
+# Reference videos: never publish other creators' footage, frames or scripts
+references/*/source.*
+references/*/watch/*
+!references/*/watch/log.md
+!references/*/watch/index.md

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Montserrat"; font-weight: 900; src: url("Montserrat-Black.ttf"); }
+  @font-face { font-family: "Montserrat"; font-weight: 800; src: url("Montserrat-ExtraBold.ttf"); }
+  :root { --yellow:#FFD400; --black:#000; --char:#1A1A1A; --white:#fff; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1920px; height:1080px; overflow:hidden; background:var(--char); }
+  #root { position:relative; width:100%; height:100%; font-family:"Montserrat",sans-serif; }
+  .scene { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+  /* 1. blur word reveal */
+  .line { font-weight:900; font-size:150px; text-transform:uppercase; color:var(--white); letter-spacing:-0.02em; }
+  .line .w { display:inline-block; margin:0 0.14em; opacity:0; filter:blur(8px); transform:translateY(14px); }
+  .line .accent { color:var(--yellow); }
+  /* 2. focus list */
+  #s2 { background:var(--black); opacity:0; }
+  .list { position:relative; height:420px; width:1100px; overflow:hidden; }
+  .list ul { list-style:none; position:absolute; left:0; top:0; }
+  .list li { height:140px; line-height:140px; font-weight:900; font-size:96px; text-transform:uppercase;
+             color:var(--white); opacity:0.18; filter:blur(5px); }
+  .list li .arrow { color:var(--yellow); margin-right:30px; opacity:0; }
+  /* 3. blob mask transition */
+  #s3 { background:var(--yellow); clip-path:circle(0% at 50% 50%); }
+  #s3 .line { color:var(--black); }
+  #glow { position:absolute; left:50%; top:50%; width:10px; height:10px; border-radius:50%;
+          transform:translate(-50%,-50%); box-shadow:0 0 60px 30px rgba(255,212,0,0.9); opacity:0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+  <div class="scene clip" id="s1" data-start="0" data-duration="6" data-track-index="0">
+    <div class="line" id="l1"><span class="w">one</span><span class="w accent">file.</span></div>
+  </div>
+  <div class="scene clip" id="s2" data-start="0" data-duration="6" data-track-index="1">
+    <div class="list"><ul id="ul">
+      <li><span class="arrow">→</span>not a studio</li>
+      <li><span class="arrow">→</span>not an editor</li>
+      <li><span class="arrow">→</span>not a team</li>
+      <li><span class="arrow">→</span>not a budget</li>
+    </ul></div>
+  </div>
+  <div id="glow" class="clip" data-start="0" data-duration="6" data-track-index="3"></div>
+  <div class="scene clip" id="s3" data-start="0" data-duration="6" data-track-index="2">
+    <div class="line" id="l3"><span class="w">just</span><span class="w">this.</span></div>
+  </div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  // 1. Blur word reveal: each word sharp in 0.1 s, 0.25 s apart (sync each to its VO word time)
+  tl.to("#l1 .w", { opacity:1, filter:"blur(0px)", y:0, duration:0.1, ease:"power3.out", stagger:0.25 }, 0.2);
+  tl.to("#l1", { opacity:0, filter:"blur(10px)", duration:0.15, ease:"power2.in" }, 1.3);
+  // 2. Focus list: line i sharp, others dim+blur; list scrolls one row per spoken item
+  tl.to("#s2", { opacity:1, duration:0.15 }, 1.35);
+  const items = gsap.utils.toArray("#ul li");
+  items.forEach((li, i) => {
+    const t = 1.45 + i * 0.5;
+    tl.to("#ul", { y: 140 - i * 140, duration:0.25, ease:"power3.out" }, t);
+    tl.to(li, { opacity:1, filter:"blur(0px)", duration:0.2 }, t);
+    tl.to(li.querySelector(".arrow"), { opacity:1, duration:0.2 }, t);
+    if (i > 0) {
+      tl.to(items[i-1], { opacity:0.18, filter:"blur(5px)", duration:0.2 }, t);
+      tl.to(items[i-1].querySelector(".arrow"), { opacity:0, duration:0.2 }, t);
+    }
+  });
+  // 3. Blob mask transition: glow flash, then the next scene grows out of the centre (~0.35 s)
+  tl.to("#glow", { opacity:1, duration:0.08 }, 3.6);
+  tl.to("#s3", { clipPath:"circle(75% at 50% 50%)", duration:0.4, ease:"power2.inOut" }, 3.65);
+  tl.to("#glow", { opacity:0, duration:0.2 }, 3.9);
+  tl.to("#l3 .w", { opacity:1, filter:"blur(0px)", y:0, duration:0.1, ease:"power3.out", stagger:0.25 }, 4.1);
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>

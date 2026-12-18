@@ -110,9 +110,13 @@ and podcast/interview content (full episodes plus short clips cut from them).
 - **watch** (`.claude/skills/watch/`, by Rajen @rajenlabs): `/watch <link or file>` studies a reference
   video frame by frame and writes `references/<slug>/analysis.md`. My editing style is the
   "How I like my videos edited" section above plus `brand-kit/`. Learned rules go to
-  `.claude/skills/my-editing-style/` (created on first use). They never override my brand kit or
+  `.claude/skills/my-editing-style/`. They never override my brand kit or
   this file's rules. On this cloud machine, YouTube/Instagram links can't be downloaded,
   so put the video file in `references/` instead.
+
+- **my-editing-style** (`.claude/skills/my-editing-style/`): learned rules per format (`style/reels.md`,
+  `style/youtube.md`), tested technique recipes (`techniques/`), and logs of references and feedback.
+  Read it before every edit. When I give feedback on an edit, add it to its `feedback-log.md`.
 
 ## New session checklist
 
