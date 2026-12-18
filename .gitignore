@@ -1,0 +1,23 @@
+# Dependencies and caches
+node_modules/
+.venv/
+__pycache__/
+tools/media-search/.last_search.json
+.remotion/
+
+# Render output and temp files
+tools/remotion/out/
+tools/hyperframes/renders/
+projects/**/work/
+
+# Large media: keep footage and final renders out of git (READMEs stay)
+raw-videos/*
+!raw-videos/README.md
+exports/*
+!exports/README.md
+*.mov
+*.mkv
+*.mxf
+
+.DS_Store
+tools/hyperframes/.hyperframes/

@@ -1,0 +1,27 @@
+[Script Info]
+; Brand caption styles. Montserrat files are in assets/fonts/.
+; ffmpeg: -vf "subtitles=captions.ass:fontsdir=assets/fonts"
+; Highlight a keyword inline with: {\c&H0000D4FF&}WORD{\c&H00FFFFFF&}
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+; Shorts captions: center, ~60% down
+Style: Caption,Montserrat Black,115,&H00FFFFFF,&H0000D4FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,8,4,2,60,60,760,1
+; Keyword in yellow
+Style: CaptionHighlight,Montserrat Black,115,&H0000D4FF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,8,4,2,60,60,760,1
+; Hook text in the upper third: yellow on a black box
+Style: Hook,Montserrat Black,95,&H0000D4FF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,3,18,0,8,80,80,260,1
+; CTA at the end
+Style: CTA,Montserrat Black,72,&H00000000,&H00FFFFFF,&H0000D4FF,&H0000D4FF,-1,0,0,0,100,100,0,0,3,16,0,2,80,80,300,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.50,Hook,,0,0,0,,THIS CHANGES\NEVERYTHING
+Dialogue: 0,0:00:00.20,0:00:00.60,Caption,,0,0,0,,{\fscx80\fscy80\t(0,80,\fscx100\fscy100)}NOBODY
+Dialogue: 0,0:00:00.60,0:00:01.10,Caption,,0,0,0,,{\fscx80\fscy80\t(0,80,\fscx100\fscy100)}TALKS ABOUT
+Dialogue: 0,0:00:01.10,0:00:01.70,Caption,,0,0,0,,{\fscx80\fscy80\t(0,80,\fscx100\fscy100)}THIS {\c&H0000D4FF&}SECRET
