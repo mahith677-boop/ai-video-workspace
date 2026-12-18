@@ -11,4 +11,5 @@ Newest first.
   3. Open loop in the first 2 s, paid off as a meta reveal at ~65 %.
   4. Glass pill labels left/right of the subject, alternating per phrase.
   5. Comment-keyword CTA shown as an animated follow → comment → DM flow, plus scarcity.
+- 2026-12-18: user asked to adapt it for Shorts. Rules added to `style/reels.md` tagged _(adapted from 16:9)_; 9:16 template tested.
 - Breakdown: `references/2026-12-18_miftahul-islam-efaz_claude-skill-ad/analysis.md`
