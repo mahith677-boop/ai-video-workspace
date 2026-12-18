@@ -16,6 +16,7 @@ files live and how I like my videos edited.
 | `assets/images/` | Stills, overlays, stickers, B-roll photos, LUTs | |
 | `assets/fonts/` | Font files for captions and titles | |
 | `skills/` | Reusable editing playbooks (`<name>/SKILL.md`) | If a skill matches the task, follow it. |
+| `.claude/skills/` | Installed Claude Code skills, e.g. `watch` (`/watch <link or file>`) | Loaded automatically. |
 | `projects/` | One folder per video: brief, notes, cut lists, work files | Temp and intermediate files go here. |
 | `exports/` | Final renders only | Never overwrite; bump the version. |
 | `tools/` | Remotion + Hyperframes projects, `media-search` SFX/music tool | See `tools/README.md`. |
@@ -103,6 +104,15 @@ and podcast/interview content (full episodes plus short clips cut from them).
 - Branding (logo, watermark, CTA) per `brand-kit/`, never at the start of a Short.
 - Export MP4, H.264, AAC audio, 30 fps (match source if 24/60).
 - Ask, don't guess, when the platform, length or target audience is unclear.
+
+## Installed skills
+
+- **watch** (`.claude/skills/watch/`, by Rajen @rajenlabs): `/watch <link or file>` studies a reference
+  video frame by frame and writes `references/<slug>/analysis.md`. My editing style is the
+  "How I like my videos edited" section above plus `brand-kit/`. Learned rules go to
+  `.claude/skills/my-editing-style/` (created on first use). They never override my brand kit or
+  this file's rules. On this cloud machine, YouTube/Instagram links can't be downloaded,
+  so put the video file in `references/` instead.
 
 ## New session checklist
 
